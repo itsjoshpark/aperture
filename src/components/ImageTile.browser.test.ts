@@ -66,7 +66,7 @@ function mount(
 }
 
 test("shows the image", async () => {
-  const screen = mount();
+  const screen = await mount();
 
   const image = screen.getByRole("img");
   await expect.element(image).toBeVisible();
@@ -76,7 +76,7 @@ test("shows the image", async () => {
 });
 
 test("makes the image fully opaque once it has loaded", async () => {
-  const screen = mount();
+  const screen = await mount();
   const image = screen.getByRole("img");
   await expect.element(image).toBeVisible();
 
@@ -178,7 +178,7 @@ test("lifts the photograph, not a square card behind it", async () => {
  * the old name — the one line of a rename preview that says it is the old one.
  */
 test("keeps the old name struck through while the tile is carried", async () => {
-  const screen = mount(entryFor("beach.png"), new ThumbnailCache(), {
+  const screen = await mount(entryFor("beach.png"), new ThumbnailCache(), {
     previewName: "1.png",
     dragging: true,
   });
@@ -188,7 +188,7 @@ test("keeps the old name struck through while the tile is carried", async () => 
 });
 
 test("has no placeholder when it is not being dragged", async () => {
-  const screen = mount();
+  const screen = await mount();
   await expect.element(screen.getByRole("img")).toBeVisible();
 
   expect(
@@ -314,7 +314,7 @@ test("stays the size of its square whatever shape the photo is", async () => {
 });
 
 test("shows the file name and no controls of its own", async () => {
-  const screen = mount(entryFor("beach.png"));
+  const screen = await mount(entryFor("beach.png"));
 
   await expect.element(screen.getByText("beach.png")).toBeVisible();
   // Nothing is drawn beside a photograph. Delete lives in the toolbar.
@@ -389,7 +389,7 @@ test("says so when an image fails to load", async () => {
 
 test("swaps to the new file when the entry is renamed", async () => {
   const cache = new ThumbnailCache();
-  const screen = mount(entryFor("before.png"), cache);
+  const screen = await mount(entryFor("before.png"), cache);
   await expect.element(screen.getByRole("img")).toBeVisible();
 
   await screen.rerender({ entry: entryFor("after.png"), cache, selected: false });
@@ -409,7 +409,7 @@ test("swaps to the new file when the entry is renamed", async () => {
  */
 test("swaps to the new file when a rename hands the same name to another photo", async () => {
   const cache = new ThumbnailCache();
-  const screen = mount(entryOver("1.png", await pngOf(64, 64), "image/png"), cache);
+  const screen = await mount(entryOver("1.png", await pngOf(64, 64), "image/png"), cache);
   const image = screen.getByRole("img");
   await expect.poll(() => (image.element() as HTMLImageElement).naturalHeight).toBe(64);
 
