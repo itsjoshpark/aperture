@@ -23,14 +23,15 @@ updates:
       minor-and-patch:
         update-types: [minor, patch]
     ignore:
-      # The toolchain is pinned through a pnpm `catalog:` entry with a
-      # hand-maintained `minimumReleaseAgeExclude` list beside it in
-      # pnpm-workspace.yaml. Dependabot does not know about either, so a bump
-      # here would break the pin and leave the exclusions naming a version
-      # nothing installs. Upgrading Vite+ stays a deliberate, manual step.
+      # Vite+ is pinned through the pnpm `catalog:`, where `vite` is an alias for
+      # the matching vite-plus-core and Vitest is the version Vite+ bundles. They
+      # have to move together, which Dependabot doesn't know. Upgrade them with
+      # `vp migrate --no-interactive`.
       - dependency-name: vite
       - dependency-name: vite-plus
       - dependency-name: "@voidzero-dev/*"
+      - dependency-name: vitest
+      - dependency-name: "@vitest/*"
       # vue-tsc doesn't support TypeScript 7 yet: it loads `typescript/lib/tsc`,
       # which 7 doesn't export. Remove this once `pnpm build` passes with it.
       - dependency-name: typescript

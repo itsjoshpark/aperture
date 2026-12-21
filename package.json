@@ -29,7 +29,8 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.1.2",
-    "@vitest/coverage-v8": "^4.1.10",
+    "@vitest/browser-playwright": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
     "@vue/tsconfig": "^0.9.1",
     "playwright": "^1.66.1",
     "tailwindcss": "^4.3.5",
@@ -37,6 +38,7 @@
     "typescript": "~6.0.2",
     "vite": "catalog:",
     "vite-plus": "catalog:",
+    "vitest": "catalog:",
     "vitest-browser-vue": "^2.1.0",
     "vue-tsc": "^3.4.3"
   },

@@ -99,7 +99,7 @@ test("leaves a placeholder in the cell and offsets the card", async () => {
     dragging: false,
     translate: { x: 0, y: 0 },
   };
-  const screen = render(ImageTile, { props });
+  const screen = await render(ImageTile, { props });
 
   const cell = screen.getByRole("gridcell").element();
   const card = cell.firstElementChild as HTMLElement;
@@ -202,7 +202,7 @@ test("has no placeholder when it is not being dragged", async () => {
  * up as a tile of the wrong size. Resolves once the photo has taken its shape.
  */
 async function selectedTile(name: string, bytes: Uint8Array, props: Record<string, unknown> = {}) {
-  const screen = render(ImageTile, {
+  const screen = await render(ImageTile, {
     props: {
       entry: entryOver(name, bytes, "image/png"),
       cache: new ThumbnailCache(),
@@ -237,7 +237,7 @@ async function selectedTile(name: string, bytes: Uint8Array, props: Record<strin
  * the square it is laid out in — which the letterboxing makes different.
  */
 test("draws the selection border around the photo and not the caption", async () => {
-  const screen = render(ImageTile, {
+  const screen = await render(ImageTile, {
     props: { entry: entryFor("beach.png"), cache: new ThumbnailCache(), selected: true },
   });
   await expect.element(screen.getByRole("img")).toBeVisible();
@@ -263,7 +263,7 @@ test("draws the selection border around the photo and not the caption", async ()
  * invisible until the letterboxing beside a wide photo stops deselecting.
  */
 test("takes a selecting click on the photo and the caption, and nowhere else", async () => {
-  const screen = render(ImageTile, {
+  const screen = await render(ImageTile, {
     props: {
       entry: entryOver("wide.png", await pngOf(400, 120), "image/png"),
       cache: new ThumbnailCache(),
@@ -327,7 +327,7 @@ test("says so when nothing can decode the format", async () => {
   // why — indistinguishable from the app being broken.
   const entry = entryOver("scan.tiff", Uint8Array.from([0, 1, 2, 3]), "image/tiff");
 
-  const screen = render(ImageTile, {
+  const screen = await render(ImageTile, {
     props: { entry, cache: new ThumbnailCache(), selected: false },
   });
 
@@ -343,7 +343,7 @@ test("says so when nothing can decode the format", async () => {
 test("decodes a HEIC and shows it", async () => {
   const previews = createPreviewSource();
   try {
-    const screen = render(ImageTile, {
+    const screen = await render(ImageTile, {
       props: {
         entry: entryOver("IMG_0042.heic", HEIC_64, "image/heic"),
         cache: new ThumbnailCache({ render: previews.render }),
@@ -362,7 +362,7 @@ test("decodes a HEIC and shows it", async () => {
 test("says so when a HEIC will not decode", async () => {
   const previews = createPreviewSource();
   try {
-    const screen = render(ImageTile, {
+    const screen = await render(ImageTile, {
       props: {
         entry: entryOver("broken.heic", Uint8Array.from([0, 1, 2, 3, 4, 5, 6, 7]), "image/heic"),
         cache: new ThumbnailCache({ render: previews.render }),
@@ -380,7 +380,7 @@ test("says so when a HEIC will not decode", async () => {
 test("says so when an image fails to load", async () => {
   const entry = entryOver("corrupt.jpg", Uint8Array.from([9, 9, 9, 9]), "image/jpeg");
 
-  const screen = render(ImageTile, {
+  const screen = await render(ImageTile, {
     props: { entry, cache: new ThumbnailCache(), selected: false },
   });
 
