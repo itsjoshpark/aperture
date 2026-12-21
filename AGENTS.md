@@ -157,7 +157,7 @@ transient RGBA per 12 MP photo it has to be queued, cancellable and off the main
 shimmer while a tile waits. `heic-decode` is imported from `heic-worker.ts` and nowhere else; on the
 main thread it puts a megabyte of wasm in the entry chunk.
 
-**`heic-decode` must stay in `optimizeDeps.include`.** It is 1.5 MB of CommonJS with wasm inlined as
+**`heic-decode` must stay in `optimizeDeps.include`.** It is 2 MB of CommonJS with wasm inlined as
 base64; without pre-bundling, the first HEIC after a cold `pnpm dev` blocks for over a minute against
 84ms with it. Dev-server trap only — production builds are unaffected.
 
