@@ -31,3 +31,7 @@ updates:
       - dependency-name: vite
       - dependency-name: vite-plus
       - dependency-name: "@voidzero-dev/*"
+      # vue-tsc doesn't support TypeScript 7 yet: it loads `typescript/lib/tsc`,
+      # which 7 doesn't export. Remove this once `pnpm build` passes with it.
+      - dependency-name: typescript
+        versions: [">=6.1"]
