@@ -54,6 +54,9 @@ async function dragTile(page: Page, from: string, to: string): Promise<void> {
  * What actually landed "on disk". The specs typecheck under the Node config,
  * which has no DOM lib, so the harness hooks are described here rather than
  * pulling `lib.dom` into a Node project just for one global.
+ *
+ * Poll this after a delete. A tile on its way out is `aria-hidden` while it
+ * shrinks, so the gridcell count drops before the file is gone.
  */
 interface ApertureTestHooks {
   names: () => string[];
@@ -382,7 +385,7 @@ test.describe("delete", () => {
     await page.getByRole("button", { name: "Delete permanently" }).click();
 
     await expect(page.getByRole("gridcell")).toHaveCount(2);
-    expect(await diskNames(page)).toEqual(["b.jpg", "c.jpg"]);
+    await expect.poll(() => diskNames(page)).toEqual(["b.jpg", "c.jpg"]);
   });
 
   test("deletes the selection from the toolbar button", async ({ page }) => {
@@ -394,7 +397,7 @@ test.describe("delete", () => {
     await page.getByRole("button", { name: "Delete permanently" }).click();
 
     await expect(page.getByRole("gridcell")).toHaveCount(2);
-    expect(await diskNames(page)).toEqual(["a.jpg", "c.jpg"]);
+    await expect.poll(() => diskNames(page)).toEqual(["a.jpg", "c.jpg"]);
   });
 
   test("leaves the file alone when cancelled", async ({ page }) => {
@@ -446,7 +449,7 @@ test.describe("delete", () => {
     await page.getByRole("button", { name: "Delete permanently" }).click();
 
     await expect(page.getByRole("gridcell")).toHaveCount(2);
-    expect(await diskNames(page)).toEqual(["c.jpg", "d.jpg"]);
+    await expect.poll(() => diskNames(page)).toEqual(["c.jpg", "d.jpg"]);
     await expect(selected(page)).toHaveText([/c\.jpg/]);
   });
 
