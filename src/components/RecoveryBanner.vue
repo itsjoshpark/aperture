@@ -32,8 +32,7 @@ const count = computed(() => aperture.gallery.leftoverTempNames.value.length);
       Nothing was lost — they are in the gallery below under names starting with
       <code class="rounded-xs bg-muted px-1 py-0.5">.aperture-tmp-</code>, which is why Finder hides
       them. Drag them where you want and rename, or fix them by hand in
-      <em>{{ aperture.gallery.label.value }}</em
-      >.
+      <em>{{ aperture.gallery.label.value }}</em>.
     </p>
   </div>
 </template>

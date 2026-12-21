@@ -66,7 +66,7 @@ function mount(
 }
 
 test("shows the image", async () => {
-  const screen = mount();
+  const screen = await mount();
 
   const image = screen.getByRole("img");
   await expect.element(image).toBeVisible();
@@ -76,7 +76,7 @@ test("shows the image", async () => {
 });
 
 test("makes the image fully opaque once it has loaded", async () => {
-  const screen = mount();
+  const screen = await mount();
   const image = screen.getByRole("img");
   await expect.element(image).toBeVisible();
 
@@ -99,7 +99,7 @@ test("leaves a placeholder in the cell and offsets the card", async () => {
     dragging: false,
     translate: { x: 0, y: 0 },
   };
-  const screen = render(ImageTile, { props });
+  const screen = await render(ImageTile, { props });
 
   const cell = screen.getByRole("gridcell").element();
   const card = cell.firstElementChild as HTMLElement;
@@ -178,7 +178,7 @@ test("lifts the photograph, not a square card behind it", async () => {
  * the old name — the one line of a rename preview that says it is the old one.
  */
 test("keeps the old name struck through while the tile is carried", async () => {
-  const screen = mount(entryFor("beach.png"), new ThumbnailCache(), {
+  const screen = await mount(entryFor("beach.png"), new ThumbnailCache(), {
     previewName: "1.png",
     dragging: true,
   });
@@ -188,7 +188,7 @@ test("keeps the old name struck through while the tile is carried", async () => 
 });
 
 test("has no placeholder when it is not being dragged", async () => {
-  const screen = mount();
+  const screen = await mount();
   await expect.element(screen.getByRole("img")).toBeVisible();
 
   expect(
@@ -202,7 +202,7 @@ test("has no placeholder when it is not being dragged", async () => {
  * up as a tile of the wrong size. Resolves once the photo has taken its shape.
  */
 async function selectedTile(name: string, bytes: Uint8Array, props: Record<string, unknown> = {}) {
-  const screen = render(ImageTile, {
+  const screen = await render(ImageTile, {
     props: {
       entry: entryOver(name, bytes, "image/png"),
       cache: new ThumbnailCache(),
@@ -237,7 +237,7 @@ async function selectedTile(name: string, bytes: Uint8Array, props: Record<strin
  * the square it is laid out in — which the letterboxing makes different.
  */
 test("draws the selection border around the photo and not the caption", async () => {
-  const screen = render(ImageTile, {
+  const screen = await render(ImageTile, {
     props: { entry: entryFor("beach.png"), cache: new ThumbnailCache(), selected: true },
   });
   await expect.element(screen.getByRole("img")).toBeVisible();
@@ -263,7 +263,7 @@ test("draws the selection border around the photo and not the caption", async ()
  * invisible until the letterboxing beside a wide photo stops deselecting.
  */
 test("takes a selecting click on the photo and the caption, and nowhere else", async () => {
-  const screen = render(ImageTile, {
+  const screen = await render(ImageTile, {
     props: {
       entry: entryOver("wide.png", await pngOf(400, 120), "image/png"),
       cache: new ThumbnailCache(),
@@ -314,7 +314,7 @@ test("stays the size of its square whatever shape the photo is", async () => {
 });
 
 test("shows the file name and no controls of its own", async () => {
-  const screen = mount(entryFor("beach.png"));
+  const screen = await mount(entryFor("beach.png"));
 
   await expect.element(screen.getByText("beach.png")).toBeVisible();
   // Nothing is drawn beside a photograph. Delete lives in the toolbar.
@@ -327,7 +327,7 @@ test("says so when nothing can decode the format", async () => {
   // why — indistinguishable from the app being broken.
   const entry = entryOver("scan.tiff", Uint8Array.from([0, 1, 2, 3]), "image/tiff");
 
-  const screen = render(ImageTile, {
+  const screen = await render(ImageTile, {
     props: { entry, cache: new ThumbnailCache(), selected: false },
   });
 
@@ -343,7 +343,7 @@ test("says so when nothing can decode the format", async () => {
 test("decodes a HEIC and shows it", async () => {
   const previews = createPreviewSource();
   try {
-    const screen = render(ImageTile, {
+    const screen = await render(ImageTile, {
       props: {
         entry: entryOver("IMG_0042.heic", HEIC_64, "image/heic"),
         cache: new ThumbnailCache({ render: previews.render }),
@@ -362,7 +362,7 @@ test("decodes a HEIC and shows it", async () => {
 test("says so when a HEIC will not decode", async () => {
   const previews = createPreviewSource();
   try {
-    const screen = render(ImageTile, {
+    const screen = await render(ImageTile, {
       props: {
         entry: entryOver("broken.heic", Uint8Array.from([0, 1, 2, 3, 4, 5, 6, 7]), "image/heic"),
         cache: new ThumbnailCache({ render: previews.render }),
@@ -380,7 +380,7 @@ test("says so when a HEIC will not decode", async () => {
 test("says so when an image fails to load", async () => {
   const entry = entryOver("corrupt.jpg", Uint8Array.from([9, 9, 9, 9]), "image/jpeg");
 
-  const screen = render(ImageTile, {
+  const screen = await render(ImageTile, {
     props: { entry, cache: new ThumbnailCache(), selected: false },
   });
 
@@ -389,7 +389,7 @@ test("says so when an image fails to load", async () => {
 
 test("swaps to the new file when the entry is renamed", async () => {
   const cache = new ThumbnailCache();
-  const screen = mount(entryFor("before.png"), cache);
+  const screen = await mount(entryFor("before.png"), cache);
   await expect.element(screen.getByRole("img")).toBeVisible();
 
   await screen.rerender({ entry: entryFor("after.png"), cache, selected: false });
@@ -409,7 +409,7 @@ test("swaps to the new file when the entry is renamed", async () => {
  */
 test("swaps to the new file when a rename hands the same name to another photo", async () => {
   const cache = new ThumbnailCache();
-  const screen = mount(entryOver("1.png", await pngOf(64, 64), "image/png"), cache);
+  const screen = await mount(entryOver("1.png", await pngOf(64, 64), "image/png"), cache);
   const image = screen.getByRole("img");
   await expect.poll(() => (image.element() as HTMLImageElement).naturalHeight).toBe(64);
 

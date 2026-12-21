@@ -6,7 +6,7 @@ import type { HeicWorkerRequest, HeicWorkerResponse } from "./protocol";
  * The HEIC decoder, off the main thread.
  *
  * This module is the only place `heic-decode` is imported, which is what keeps
- * libheif — 1.5 MB of wasm, half a megabyte gzipped — in a chunk of its own that
+ * libheif — 2 MB, 0.7 MB gzipped — in a chunk of its own that
  * a folder of JPEGs never downloads.
  *
  * It has to run in a worker rather than an idle callback: libheif is a
