@@ -1,11 +1,14 @@
 version: 2
 
 updates:
-  # Actions float on major tags, so patch and minor fixes arrive on their own and
-  # what is left for Dependabot is the major bumps — which are the ones that
-  # would otherwise sit unnoticed until a tag is retired and CI stops running.
+  # Each action is pinned to a commit SHA with its version in a comment
+  # (uses: owner/name@<sha> # vX.Y.Z), and Dependabot updates both. Pin a new
+  # action the same way. "/" only covers .github/workflows, so a composite action
+  # needs its own directory here or its pins go stale unnoticed.
   - package-ecosystem: github-actions
-    directory: /
+    directories:
+      - /
+      - /.github/actions/setup
     schedule:
       interval: weekly
     groups:
